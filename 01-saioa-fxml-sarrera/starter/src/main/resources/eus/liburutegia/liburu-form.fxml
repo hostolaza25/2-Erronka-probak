@@ -3,17 +3,28 @@
 <!-- 1. Inportazioak: FXMLan erabiltzen den klase bakoitzak bere <?import?> behar du -->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField ?>
+<?import javafx.scene.control.Button ?>
 <!-- TODO: gehitu Label, TextField eta Button klaseen inportazioak -->
 
 <!-- 2. Erro-elementua -->
 <!-- TODO (3. urratsa): gehitu fx:controller atributua -->
 <GridPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-          hgap="10" vgap="10">
+          hgap="10" vgap="10"
+          fx:controller="eus.liburutegia.controller.LiburuaFormController">
 
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
     <!-- Adibidea: lehen errenkada -->
     <Label text="Izenburua:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="izenburuaField"/>
+    <Label text="Egilea:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+    <TextField fx:id="egileaField"/>
+    <Label text="Urtea:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="urteaField"/>
+    <Button text="Gorde" onAction="#gorde"></Button>
+    <Label fx:id="gordeMezua"></Label>
 
     <!-- TODO: osatu formularioa LiburuFormView.java klasean dagoenaren arabera -->
 
