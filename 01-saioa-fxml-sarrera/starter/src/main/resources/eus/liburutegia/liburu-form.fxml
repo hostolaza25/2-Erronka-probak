@@ -24,7 +24,7 @@
     <Label text="Urtea:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
     <TextField fx:id="urteaField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     <Button text="Gorde" onAction="#gorde" GridPane.columnIndex="0" GridPane.rowIndex="3"></Button>
-    <Label fx:id="gordeMezua"></Label>
+    <Label fx:id="gordeMezua" GridPane.columnIndex="0" GridPane.rowIndex="4"></Label>
 
     <!-- TODO: osatu formularioa LiburuFormView.java klasean dagoenaren arabera -->
 
