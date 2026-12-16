@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="eus.liburutegia.controller.BilaketaController"
+            fx:controller="eus.liburutegia.controller.BilaketaKontroller"
             prefWidth="520">
 
     <stylesheets>

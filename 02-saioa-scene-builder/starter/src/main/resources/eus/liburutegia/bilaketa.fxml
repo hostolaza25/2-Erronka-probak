@@ -1,14 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="eus.liburutegia.controller.BilaketaKontroler"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane maxHeight="-Infinity"
+            maxWidth="-Infinity"
+            minHeight="-Infinity"
+            minWidth="-Infinity"
+            prefHeight="400.0"
+            prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="eus.liburutegia.controller.BilaketaKontroller">
 
-</AnchorPane>
+    <stylesheets>
+        <URL value="@estiloa.css"/>
+    </stylesheets>
+
+    <top>
+        <Label text="Liburuak bilatu"
+               styleClass="izenburua"
+               BorderPane.alignment="TOP_LEFT">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="10.0" left="15.0"/>
+            </padding>
+        </Label>
+    </top>
+
+    <center>
+        <GridPane hgap="15.0"
+                  vgap="15.0"
+                  BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10.0" right="15.0" bottom="10.0" left="15.0"/>
+            </padding>
+
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES"
+                                   minWidth="150.0"
+                                   prefWidth="200.0"/>
+                <ColumnConstraints hgrow="ALWAYS"
+                                   minWidth="200.0"/>
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints minHeight="40.0"/>
+                <RowConstraints minHeight="40.0"/>
+                <RowConstraints minHeight="40.0"/>
+                <RowConstraints minHeight="40.0"/>
+                <RowConstraints minHeight="40.0"/>
+            </rowConstraints>
+
+            <children>
+                <!-- Testua -->
+                <Label text="Testua:"/>
+                <TextField fx:id="testuaField"
+                           GridPane.columnIndex="1"
+                           onAction="#bilatu"/>
+
+                <!-- Generoa -->
+                <Label text="Generoa:"
+                       GridPane.rowIndex="1"/>
+                <ComboBox fx:id="generoaCombo"
+                          maxWidth="Infinity"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1"/>
+
+                <!-- Urtea -->
+                <Label text="Urtea (gutxienez):"
+                       GridPane.rowIndex="2"/>
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="2">
+                    <children>
+                        <Slider fx:id="urteaSlider"
+                                min="1900"
+                                max="2026"
+                                value="2000"
+                                showTickLabels="true"
+                                showTickMarks="true"
+                                HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="urteaLabel"
+                               text="2000"/>
+                    </children>
+                </HBox>
+
+                <!-- Formatua -->
+                <Label text="Formatua:"
+                       GridPane.rowIndex="3"/>
+                <HBox spacing="20"
+                      alignment="CENTER_LEFT"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="3">
+                    <fx:define>
+                        <ToggleGroup fx:id="aukera"/>
+                    </fx:define>
+                    <children>
+                        <RadioButton fx:id="papereanRadio"
+                                     text="Paperean"
+                                     selected="true"
+                                     toggleGroup="$aukera"/>
+
+                        <RadioButton fx:id="digitalaRadio"
+                                     text="Digitala"
+                                     toggleGroup="$aukera"/>
+                    </children>
+                </HBox>
+
+                <!-- Eskuragarritasuna -->
+                <CheckBox fx:id="eskuragarriCheck"
+                          text="Eskuragarri daudenak"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="4"/>
+            </children>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10.0" right="15.0" bottom="15.0" left="15.0"/>
+            </padding>
+            <children>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="garbituButton"
+                                text="Garbitu"
+                                onAction="#garbitu"/>
+
+                        <Button fx:id="bilatuButton"
+                                text="Bilatu"
+                                styleClass="bilatu-botoia"
+                                onAction="#bilatu"/>
+                    </children>
+                </HBox>
+
+                <Label fx:id="emaitzaLabel"
+                       wrapText="true"/>
+            </children>
+        </VBox>
+    </bottom>
+
+</BorderPane>

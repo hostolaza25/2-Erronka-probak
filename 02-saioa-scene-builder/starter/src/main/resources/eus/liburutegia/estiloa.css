@@ -1,0 +1,29 @@
+.root {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-padding: 16;
+}
+
+.izenburua {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.bilatu-botoia {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.bilatu-botoia:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+#emaitzaLabel {
+    -fx-text-fill: #0f766e;
+    -fx-font-weight: bold;
+}
